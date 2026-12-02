@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Snake — drag the snake, eat the words</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>WORD SNAKE</h1>
+      <p>Drag the snake &middot; eat the words &middot; beat the clock</p>
+    </div>
+    <div class="hud">
+      <div class="hud-box"><span class="label">SCORE</span><span class="value" id="score">0</span><span class="sub">target 120</span></div>
+      <div class="hud-box"><span class="label">TIME</span><span class="value" id="time">1:30</span><span class="sub"><span id="timebar-wrap"><span id="timebar"></span></span></span></div>
+      <div class="hud-box"><span class="label">COMBO</span><span class="value" id="combo">COMBO x1</span><span class="sub"><span id="words-count">0</span> words eaten</span></div>
+    </div>
+  </header>
+
+  <main class="play">
+    <section class="board-wrap">
+      <div class="board" id="board" aria-label="Letter board"></div>
+      <div class="under-board">
+        <span>Best word: <b id="best-word">&mdash;</b></span>
+        <span>Drag letters &middot; release to spell</span>
+      </div>
+    </section>
+
+    <section class="side">
+      <div class="word-line"><span class="label">YOUR WORD</span><span id="current-word" class="empty">&mdash; trace letters to spell &mdash;</span></div>
+      <p class="feedback info" id="feedback">Press START and drag across touching letters to spell a word — then let go!</p>
+      <div class="buttons">
+        <button id="spell-btn" class="primary">Spell (Enter)</button>
+        <button id="clear-btn">Clear (Esc)</button>
+        <button id="hint-btn">Hint &minus;10 (H)</button>
+        <button id="shuffle-btn">Shuffle &minus;5 (S)</button>
+      </div>
+      <div class="found">
+        <h2>WORDS EATEN</h2>
+        <ul id="found-list"><li class="none">No words eaten yet &mdash; the snake is hungry.</li></ul>
+      </div>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <p>Every word you spell is <b>eaten</b>: its tiles pop and fresh letters drop in, so the board never stops changing. Chain words without a miss to raise your combo up to <b>x3</b>. Long words and rare letters (J, Q, X, Z) pay more. Reach <b>120 points in 90 seconds</b> to become <b>Word Master</b>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Mouse / touch: drag across touching letters (diagonals count) &middot; Keyboard: Enter spells, Esc clears, Backspace drops a letter, H hints, S shuffles</footer>
+
+  <div class="overlay" id="overlay">
+    <div class="card">
+      <h2 id="overlay-title">WORD SNAKE</h2>
+      <p class="overlay-sub" id="overlay-sub">Drag the snake. Eat the words. Beat the clock.</p>
+      <div class="overlay-body" id="overlay-body"></div>
+      <p class="overlay-score" id="overlay-score"></p>
+      <button id="start-btn" class="primary big">START &mdash; 90 SECONDS</button>
+      <button id="again-btn" class="primary big hidden">PLAY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
